@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a12">
+  <title>Acampa 2027 — Igreja Presbiteriana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071a12;
+      --card: rgba(13, 38, 27, 0.78);
+      --stroke: rgba(163, 247, 191, 0.18);
+      --text: #f3fff7;
+      --muted: #9cc7ad;
+      --emerald: #10b981;
+      --mint: #4ade80;
+      --lime: #bef264;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(190, 242, 100, 0.16) 0%, transparent 40%),
+        radial-gradient(rgba(163, 247, 191, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: min(740px, 100%);
+      padding: clamp(26px, 5vw, 48px);
+      border-radius: 32px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--emerald), var(--mint), var(--lime));
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(190, 242, 100, 0.28);
+      color: var(--lime);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.45; }
+    }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: clamp(2.4rem, 7.5vw, 4.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    h1 span {
+      background: linear-gradient(95deg, #6ee7b7 0%, var(--mint) 48%, var(--lime) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 12px 0 26px;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0 auto 8px;
+      max-width: 520px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .countdown-mode-hint {
+      margin: 0 auto 24px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .unit {
+      background: rgba(5, 22, 15, 0.65);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 22px;
+      padding: 18px 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .unit:hover {
+      transform: translateY(-2px);
+      border-color: rgba(190, 242, 100, 0.48);
+    }
+
+    .number {
+      display: block;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(2.1rem, 6.2vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      color: var(--mint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #d9f9e4;
+      margin-bottom: 10px;
+    }
+
+    .range-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--lime);
+      background: rgba(190, 242, 100, 0.1);
+      border: 1px solid rgba(190, 242, 100, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .track {
+      height: 22px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(4, 16, 11, 0.9);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .bar {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--mint), var(--lime));
+      background-size: 200% 100%;
+      animation: flow 3.2s linear infinite;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.55);
+    }
+
+    .milestone-dot {
+      appearance: none;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #071a12;
+      background: rgba(243, 255, 247, 0.72);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .milestone-dot:hover,
+    .milestone-dot.active {
+      transform: translate(-50%, -50%) scale(1.3);
+      background: var(--lime);
+    }
+
+    .milestone-dot[data-pct="25"] { left: 25%; }
+    .milestone-dot[data-pct="50"] { left: 50%; }
+    .milestone-dot[data-pct="75"] { left: 75%; }
+    .milestone-dot[data-pct="100"] { left: calc(100% - 7px); }
+
+    .milestone-info {
+      margin: 8px 0 0;
+      font-size: 0.78rem;
+      color: var(--lime);
+      min-height: 1.2em;
+    }
+
+    .milestone-info[hidden] {
+      display: none;
+    }
+
+    @keyframes flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .percent-row {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .percent {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .percent-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(163, 247, 191, 0.25);
+      background: rgba(5, 22, 15, 0.72);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(190, 242, 100, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, var(--emerald), var(--mint));
+      color: #041b11;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(95deg, var(--mint), var(--lime));
+      border-color: transparent;
+    }
+
+    .drawer {
+      margin-top: 18px;
+      text-align: left;
+      background: rgba(4, 16, 11, 0.82);
+      border: 1px solid rgba(74, 222, 128, 0.22);
+      border-radius: 22px;
+      padding: 16px 18px;
+    }
+
+    .drawer[hidden] {
+      display: none;
+    }
+
+    .drawer-title {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--lime);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .drawer-hint {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cal-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .copy-box {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(163, 247, 191, 0.25);
+      background: rgba(7, 26, 18, 0.95);
+      color: var(--lime);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+    }
+
+    .copy-box[hidden] {
+      display: none;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(13, 38, 27, 0.65);
+      border: 1px solid rgba(163, 247, 191, 0.12);
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      accent-color: var(--lime);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .hype-scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hype-btn {
+      appearance: none;
+      border: 1px solid rgba(163, 247, 191, 0.22);
+      background: rgba(13, 38, 27, 0.65);
+      color: var(--text);
+      font: inherit;
+      font-weight: 800;
+      padding: 10px 0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hype-btn.active {
+      background: linear-gradient(95deg, var(--emerald), var(--mint));
+      color: #041b11;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .hype-status {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d9f9e4;
+    }
+
+    .verse-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(5, 22, 15, 0.56);
+      border: 1px solid rgba(74, 222, 128, 0.16);
+      text-align: left;
+    }
+
+    .verse-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2fbea;
+      cursor: pointer;
+    }
+
+    .verse-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .verse-ref {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--lime);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .verse-actions {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 5px 11px;
+      font-size: 0.74rem;
+    }
+
+    .foot {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 440px) {
+      .countdown {
+        gap: 8px;
+      }
+      .unit {
+        padding: 14px 4px;
+        border-radius: 18px;
+      }
+      .label {
+        font-size: 0.65rem;
+      }
+      .progress-head {
+        font-size: 0.8rem;
+      }
+      .btn {
+        width: 100%;
+      }
+      .btn-mini {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Igreja Presbiteriana • Jovens</span>
+    </div>
+
+    <h1>Bora pro <span>Acampa 2027</span></h1>
+    <p class="subtitle">De <strong>6 a 9 de fevereiro de 2027</strong> — já prepara a mala</p>
+
+    <section class="countdown" id="countdownBox" role="button" tabindex="0" aria-label="Tempo restante para o Acampa 2027. Toque para alternar segundos e total de horas.">
+      <div class="unit">
+        <span class="number" id="days">—</span>
+        <span class="label" id="lblDays">Dias</span>
+      </div>
+      <div class="unit">
+        <span class="number" id="hours">—</span>
+        <span class="label" id="lblHours">Horas</span>
+      </div>
+      <div class="unit">
+        <span class="number" id="minutes">—</span>
+        <span class="label" id="lblMinutes">Min</span>
+      </div>
+    </section>
+    <p class="countdown-mode-hint" id="modeHint">Toque nos números para ver segundos ao vivo</p>
+
+    <div class="progress-head">
+      <span>Barra até o acampa</span>
+      <span class="range-chip" id="range">06/12/26 → 06/02/27</span>
+    </div>
+    <div class="track-wrap">
+      <div
+        class="track"
+        role="progressbar"
+        aria-label="Progresso até o Acampa 2027"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="progressTrack"
+      >
+        <div class="bar" id="bar"></div>
+      </div>
+      <button type="button" class="milestone-dot" data-pct="25" aria-label="Marco de 25%"></button>
+      <button type="button" class="milestone-dot" data-pct="50" aria-label="Marco de 50%"></button>
+      <button type="button" class="milestone-dot" data-pct="75" aria-label="Marco de 75%"></button>
+      <button type="button" class="milestone-dot" data-pct="100" aria-label="Marco de 100%"></button>
+    </div>
+    <p class="milestone-info" id="milestoneInfo" hidden></p>
+
+    <div class="percent-row">
+      <p class="percent" id="percent">0,0%</p>
+      <span class="percent-caption">concluído</span>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnCalendar" aria-expanded="false" aria-controls="calendarDrawer">
+        Salvar no calendário
+      </button>
+      <button type="button" class="btn" id="btnChecklist" aria-expanded="false" aria-controls="checklistDrawer">
+        Checklist da mala (<span id="packCount">0/6</span>)
+      </button>
+      <button type="button" class="btn" id="btnHype" aria-expanded="false" aria-controls="hypeDrawer">
+        Animação (<span id="hypeBadge">3/5</span>)
+      </button>
+      <button type="button" class="btn" id="btnShare">
+        Copiar contagem
+      </button>
+    </div>
+
+    <section class="drawer" id="calendarDrawer" hidden>
+      <p class="drawer-title">Evento: 06/02 a 09/02/2027 (Android e iPhone)</p>
+      <div class="cal-options">
+        <button type="button" class="btn btn-primary" id="btnCopyCalLink">
+          Copiar link do Google Agenda
+        </button>
+        <button type="button" class="btn" id="btnCopyIcs">
+          Copiar arquivo iPhone (.ics)
+        </button>
+        <button type="button" class="btn" id="btnCopyEvent">
+          Copiar dados do evento
+        </button>
+      </div>
+      <input
+        type="text"
+        class="copy-box"
+        id="calLinkBox"
+        readonly
+        hidden
+        aria-label="Conteúdo para adicionar à agenda"
+        value="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Acampa+2027+-+Igreja+Presbiteriana&dates=20270206/20270210&ctz=America/Sao_Paulo&details=Acampamento+de+jovens+da+Igreja+Presbiteriana+(06+a+09+de+fevereiro+de+2027)."
+      >
+      <p class="drawer-hint" id="calHint">
+        No Android e no iPhone, toque em "Copiar link do Google Agenda" e cole no Chrome ou Safari — já marca de 06 a 09/02/2027 (o fim no link é 10/02 porque o calendário exclui o último dia).
+      </p>
+    </section>
+
+    <section class="drawer" id="checklistDrawer" hidden>
+      <p class="drawer-title">Checklist rápido (fica salvo no aparelho)</p>
+      <div class="checklist" id="checklist"></div>
+    </section>
+
+    <section class="drawer" id="hypeDrawer" hidden>
+      <p class="drawer-title">Termômetro de animação pro Acampa</p>
+      <div class="hype-scale" id="hypeScale">
+        <button type="button" class="hype-btn" data-level="1">1</button>
+        <button type="button" class="hype-btn" data-level="2">2</button>
+        <button type="button" class="hype-btn" data-level="3">3</button>
+        <button type="button" class="hype-btn" data-level="4">4</button>
+        <button type="button" class="hype-btn" data-level="5">5</button>
+      </div>
+      <p class="hype-status" id="hypeStatus"></p>
+      <button type="button" class="btn btn-primary" id="btnCopyHype">
+        Copiar nível pro grupo
+      </button>
+    </section>
+
+    <section class="verse-box" aria-label="Versículo do dia">
+      <p class="verse-text" id="verseText"></p>
+      <div class="verse-meta">
+        <span class="verse-ref" id="verseRef"></span>
+        <div class="verse-actions">
+          <button type="button" class="btn btn-mini" id="btnNextVerse">Trocar</button>
+          <button type="button" class="btn btn-mini" id="btnCopyVerse">Copiar</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot" id="message">Cada dia a menos é um passo mais perto do melhor feriado do ano.</p>
+  </main>
+
+  <script>
+    (function () {
+      // Período da barra no horário de Brasília (-03:00): 06/12/2026 até 06/02/2027
+      const startMs = Date.parse('2026-12-06T00:00:00-03:00');
+      const endMs = Date.parse('2027-02-06T00:00:00-03:00');
+      const totalMs = endMs - startMs;
+
+      const elDays = document.getElementById('days');
+      const elHours = document.getElementById('hours');
+      const elMinutes = document.getElementById('minutes');
+      const lblDays = document.getElementById('lblDays');
+      const lblHours = document.getElementById('lblHours');
+      const lblMinutes = document.getElementById('lblMinutes');
+      const modeHint = document.getElementById('modeHint');
+      const countdownBox = document.getElementById('countdownBox');
+      const elBar = document.getElementById('bar');
+      const elPercent = document.getElementById('percent');
+      const elTrack = document.getElementById('progressTrack');
+      const elMessage = document.getElementById('message');
+
+      let latestSummary = '';
+      // 0: Dias / Horas / Min | 1: Horas / Min / Seg | 2: Total h / Total min / Seg
+      let countdownMode = 0;
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () {
+            return true;
+          }).catch(function () {
+            return legacyCopy(text);
+          });
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function update() {
+        const nowMs = Date.now();
+        const remainingMs = Math.max(0, endMs - nowMs);
+        const elapsedMs = Math.min(totalMs, Math.max(0, nowMs - startMs));
+        const pct = totalMs > 0 ? (elapsedMs / totalMs) * 100 : 0;
+        const clampedPct = Math.min(100, Math.max(0, pct));
+
+        const days = Math.floor(remainingMs / 86400000);
+        const hours = Math.floor((remainingMs % 86400000) / 3600000);
+        const minutes = Math.floor((remainingMs % 3600000) / 60000);
+        const seconds = Math.floor((remainingMs % 60000) / 1000);
+        const totalHours = Math.floor(remainingMs / 3600000);
+        const totalMinutes = Math.floor(remainingMs / 60000);
+
+        if (countdownMode === 0) {
+          elDays.textContent = String(days);
+          elHours.textContent = String(hours).padStart(2, '0');
+          elMinutes.textContent = String(minutes).padStart(2, '0');
+          lblDays.textContent = 'Dias';
+          lblHours.textContent = 'Horas';
+          lblMinutes.textContent = 'Min';
+          modeHint.textContent = 'Toque nos números para ver segundos ao vivo';
+        } else if (countdownMode === 1) {
+          elDays.textContent = String(hours).padStart(2, '0');
+          elHours.textContent = String(minutes).padStart(2, '0');
+          elMinutes.textContent = String(seconds).padStart(2, '0');
+          lblDays.textContent = 'Horas';
+          lblHours.textContent = 'Min';
+          lblMinutes.textContent = 'Seg';
+          modeHint.textContent = 'Toque de novo para ver o total de horas restantes';
+        } else {
+          elDays.textContent = String(totalHours);
+          elHours.textContent = String(totalMinutes);
+          elMinutes.textContent = String(seconds).padStart(2, '0');
+          lblDays.textContent = 'Total h';
+          lblHours.textContent = 'Total min';
+          lblMinutes.textContent = 'Seg';
+          modeHint.textContent = 'Toque para voltar para Dias / Horas / Min';
+        }
+
+        elBar.style.width = clampedPct.toFixed(2) + '%';
+        const pctFormatted = clampedPct.toFixed(1).replace('.', ',') + '%';
+        elPercent.textContent = pctFormatted;
+        elTrack.setAttribute('aria-valuenow', clampedPct.toFixed(1));
+
+        latestSummary = 'Faltam ' + days + ' dias e ' + hours + 'h para o Acampa 2027 da Igreja Presbiteriana (06 a 09/02/2027 — ' + pctFormatted + ' da barra)!';
+
+        if (nowMs >= endMs) {
+          elMessage.textContent = 'É hoje! Bora viver o Acampa 2027 (06 a 09/02)!';
+        } else if (nowMs < startMs) {
+          elMessage.textContent = 'A contagem oficial começa em 06/12/2026.';
+        } else {
+          elMessage.textContent = 'Cada dia a menos é um passo mais perto do melhor feriado do ano.';
+        }
+      }
+
+      function cycleCountdownMode() {
+        countdownMode = (countdownMode + 1) % 3;
+        update();
+      }
+
+      countdownBox.addEventListener('click', cycleCountdownMode);
+      countdownBox.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          cycleCountdownMode();
+        }
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', update);
+      } else {
+        update();
+      }
+      setInterval(update, 1000);
+
+      // Marcos clicáveis na barra de progresso (25%, 50%, 75%, 100%)
+      const milestoneDots = Array.prototype.slice.call(document.querySelectorAll('.milestone-dot'));
+      const milestoneInfo = document.getElementById('milestoneInfo');
+
+      function formatBrDate(ms) {
+        const d = new Date(ms - 3 * 3600000);
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const year = d.getUTCFullYear();
+        return day + '/' + month + '/' + year;
+      }
+
+      milestoneDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          const pct = Number(dot.getAttribute('data-pct'));
+          const wasActive = dot.classList.contains('active');
+          milestoneDots.forEach(function (other) { other.classList.remove('active'); });
+          if (wasActive) {
+            milestoneInfo.hidden = true;
+            return;
+          }
+          dot.classList.add('active');
+          const targetMs = startMs + (totalMs * pct) / 100;
+          const reached = Date.now() >= targetMs;
+          milestoneInfo.hidden = false;
+          milestoneInfo.textContent = 'Marco de ' + pct + '%: ' + formatBrDate(targetMs) + (reached ? ' (já alcançado)' : '');
+        });
+      });
+
+      // Gavetas clicáveis (Calendário, Checklist e Termômetro de animação)
+      const btnCalendar = document.getElementById('btnCalendar');
+      const calendarDrawer = document.getElementById('calendarDrawer');
+      const btnChecklist = document.getElementById('btnChecklist');
+      const checklistDrawer = document.getElementById('checklistDrawer');
+      const btnHype = document.getElementById('btnHype');
+      const hypeDrawer = document.getElementById('hypeDrawer');
+
+      const drawerPairs = [
+        [btnCalendar, calendarDrawer],
+        [btnChecklist, checklistDrawer],
+        [btnHype, hypeDrawer]
+      ];
+
+      function toggleDrawer(activeTrigger, activeTarget) {
+        const willOpen = activeTarget.hidden;
+        drawerPairs.forEach(function (pair) {
+          const isCurrent = pair[1] === activeTarget;
+          pair[1].hidden = isCurrent ? !willOpen : true;
+          pair[0].setAttribute('aria-expanded', String(isCurrent ? willOpen : false));
+        });
+      }
+
+      btnCalendar.addEventListener('click', function () {
+        toggleDrawer(btnCalendar, calendarDrawer);
+      });
+
+      btnChecklist.addEventListener('click', function () {
+        toggleDrawer(btnChecklist, checklistDrawer);
+      });
+
+      btnHype.addEventListener('click', function () {
+        toggleDrawer(btnHype, hypeDrawer);
+      });
+
+      // Sem tags <a> para o WhatsApp não bloquear o toque
+      // Em eventos de dia inteiro, o fim é exclusivo: 06/02 a 09/02 inclusive => 20270206 / 20270210
+      const btnCopyCalLink = document.getElementById('btnCopyCalLink');
+      const btnCopyIcs = document.getElementById('btnCopyIcs');
+      const btnCopyEvent = document.getElementById('btnCopyEvent');
+      const calLinkBox = document.getElementById('calLinkBox');
+      const calHint = document.getElementById('calHint');
+      const googleCalUrl = calLinkBox.value;
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Igreja Presbiteriana//Acampa 2027//PT-BR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:acampa-2027-ipb@contagem',
+        'DTSTAMP:20261215T001700Z',
+        'DTSTART;VALUE=DATE:20270206',
+        'DTEND;VALUE=DATE:20270210',
+        'SUMMARY:Acampa 2027 - Igreja Presbiteriana',
+        'DESCRIPTION:Acampamento de jovens da Igreja Presbiteriana (06 a 09 de fevereiro de 2027).',
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Amanha comeca o Acampa 2027!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const eventText = 'Acampa 2027 - Igreja Presbiteriana | 06/02/2027 a 09/02/2027 (sábado a terça)';
+
+      btnCopyCalLink.addEventListener('click', function () {
+        calLinkBox.value = googleCalUrl;
+        calLinkBox.hidden = false;
+        copyText(googleCalUrl).then(function (ok) {
+          btnCopyCalLink.textContent = ok ? 'Link copiado! Cole no Safari/Chrome' : 'Selecione o link abaixo';
+          calHint.textContent = 'No iPhone ou Android, cole na barra do Safari/Chrome para abrir direto o evento de 06 a 09/02/2027 no Google Agenda.';
+          try { calLinkBox.select(); } catch (e) {}
+          setTimeout(function () {
+            btnCopyCalLink.textContent = 'Copiar link do Google Agenda';
+          }, 2600);
+        });
+      });
+
+      btnCopyIcs.addEventListener('click', function () {
+        calLinkBox.value = icsContent;
+        calLinkBox.hidden = false;
+        copyText(icsContent).then(function (ok) {
+          btnCopyIcs.textContent = ok ? '.ics copiado (06 a 09/02)!' : 'Selecione o texto abaixo';
+          calHint.textContent = 'Para o app Calendário nativo da Apple: salve esse texto como acampa2027.ics no app Arquivos e toque nele para importar de 06 a 09/02/2027.';
+          try { calLinkBox.select(); } catch (e) {}
+          setTimeout(function () {
+            btnCopyIcs.textContent = 'Copiar arquivo iPhone (.ics)';
+          }, 2600);
+        });
+      });
+
+      btnCopyEvent.addEventListener('click', function () {
+        copyText(eventText).then(function () {
+          btnCopyEvent.textContent = 'Evento copiado!';
+          calHint.textContent = eventText;
+          setTimeout(function () {
+            btnCopyEvent.textContent = 'Copiar dados do evento';
+          }, 1800);
+        });
+      });
+
+      // Checklist salvo no navegador (localStorage)
+      const items = [
+        'Bíblia e caderno',
+        'Roupa de cama e travesseiro',
+        'Toalha e higiene pessoal',
+        'Tênis confortável',
+        'Garrafa de água',
+        'Carregador e lanterna'
+      ];
+      const storageKey = 'acampa2027_checklist';
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+      } catch (e) {
+        saved = {};
+      }
+
+      const checklistEl = document.getElementById('checklist');
+      const packCountEl = document.getElementById('packCount');
+
+      function updatePackCount() {
+        const done = items.filter(function (_, idx) { return Boolean(saved[idx]); }).length;
+        packCountEl.textContent = done + '/' + items.length;
+      }
+
+      items.forEach(function (labelText, idx) {
+        const label = document.createElement('label');
+        label.className = 'check-item' + (saved[idx] ? ' done' : '');
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = Boolean(saved[idx]);
+        input.addEventListener('change', function () {
+          saved[idx] = input.checked;
+          label.classList.toggle('done', input.checked);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch (e) {}
+          updatePackCount();
+        });
+
+        const span = document.createElement('span');
+        span.textContent = labelText;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        checklistEl.appendChild(label);
+      });
+      updatePackCount();
+
+      // Termômetro de animação (1 a 5) salvo no localStorage
+      const hypeKey = 'acampa2027_hype';
+      const hypeLabels = {
+        1: 'Nível 1/5 — Ainda arrumando a coragem',
+        2: 'Nível 2/5 — Já olhando a lista da mala',
+        3: 'Nível 3/5 — Contando os dias no grupo',
+        4: 'Nível 4/5 — Separando tênis e Bíblia',
+        5: 'Nível 5/5 — Mala pronta no portão!'
+      };
+      let hypeLevel = 3;
+      try {
+        const storedHype = Number(localStorage.getItem(hypeKey));
+        if (storedHype >= 1 && storedHype <= 5) hypeLevel = storedHype;
+      } catch (e) {}
+
+      const hypeButtons = Array.prototype.slice.call(document.querySelectorAll('.hype-btn'));
+      const hypeBadge = document.getElementById('hypeBadge');
+      const hypeStatus = document.getElementById('hypeStatus');
+      const btnCopyHype = document.getElementById('btnCopyHype');
+
+      function renderHype() {
+        hypeBadge.textContent = hypeLevel + '/5';
+        hypeStatus.textContent = hypeLabels[hypeLevel];
+        hypeButtons.forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-level')) === hypeLevel);
+        });
+      }
+
+      hypeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          hypeLevel = Number(btn.getAttribute('data-level'));
+          try {
+            localStorage.setItem(hypeKey, String(hypeLevel));
+          } catch (e) {}
+          renderHype();
+        });
+      });
+
+      btnCopyHype.addEventListener('click', function () {
+        const text = 'Minha animação pro Acampa 2027: ' + hypeLabels[hypeLevel];
+        copyText(text).then(function () {
+          btnCopyHype.textContent = 'Copiado!';
+          setTimeout(function () { btnCopyHype.textContent = 'Copiar nível pro grupo'; }, 1800);
+        });
+      });
+      renderHype();
+
+      // Versículo do dia com troca ao toque e cópia
+      const verses = [
+        {
+          text: 'Oh! Quão bom e quão suave é que os irmãos vivam em união!',
+          ref: 'Salmos 133:1'
+        },
+        {
+          text: 'Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.',
+          ref: 'Mateus 11:28'
+        },
+        {
+          text: 'Melhor é serem dois do que um, porque têm melhor paga do seu trabalho. Porque, se um cair, o outro levanta o seu companheiro.',
+          ref: 'Eclesiastes 4:9-10'
+        },
+        {
+          text: 'Regozijai-vos, sempre, no Senhor; outra vez digo: regozijai-vos.',
+          ref: 'Filipenses 4:4'
+        },
+        {
+          text: 'Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias.',
+          ref: 'Isaías 40:31'
+        }
+      ];
+
+      const daySeed = Math.floor((Date.now() - 3 * 3600000) / 86400000);
+      let verseIdx = ((daySeed % verses.length) + verses.length) % verses.length;
+
+      const verseTextEl = document.getElementById('verseText');
+      const verseRefEl = document.getElementById('verseRef');
+      const btnNextVerse = document.getElementById('btnNextVerse');
+      const btnCopyVerse = document.getElementById('btnCopyVerse');
+
+      function renderVerse() {
+        const current = verses[verseIdx];
+        verseTextEl.textContent = '“' + current.text + '”';
+        verseRefEl.textContent = current.ref;
+      }
+
+      function nextVerse() {
+        verseIdx = (verseIdx + 1) % verses.length;
+        renderVerse();
+      }
+
+      verseTextEl.addEventListener('click', nextVerse);
+      btnNextVerse.addEventListener('click', nextVerse);
+      btnCopyVerse.addEventListener('click', function () {
+        const current = verses[verseIdx];
+        copyText('“' + current.text + '” (' + current.ref + ')').then(function () {
+          btnCopyVerse.textContent = 'Copiado!';
+          setTimeout(function () { btnCopyVerse.textContent = 'Copiar'; }, 1800);
+        });
+      });
+      renderVerse();
+
+      // Botão para copiar a contagem para o grupo da igreja
+      const btnShare = document.getElementById('btnShare');
+      btnShare.addEventListener('click', function () {
+        copyText(latestSummary).then(function () {
+          btnShare.textContent = 'Copiado!';
+          setTimeout(function () { btnShare.textContent = 'Copiar contagem'; }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
